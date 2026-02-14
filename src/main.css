@@ -1,7 +1,12 @@
 @tailwind base;
 @tailwind components;
-
 @tailwind utilities;
+
+@layer components {
+  .card {
+    @apply bg-white rounded-xl shadow-md transition-all duration-300 hover:shadow-lg;
+  }
+}
 @config '../tailwind.config.js'
 
 
@@ -13,11 +18,17 @@ html {
   overflow: auto;
 }
 
+/* Theme aliases for scrollbar (Baklib sets --theme-color-primary / --theme-color-secondary) */
+:root {
+  --scrollbar-track: hsl(var(--theme-color-primary, 220 90% 56%));
+  --scrollbar-thumb: hsl(var(--theme-color-secondary, 330 81% 50%));
+}
+
 /* scrollbar */
 /* Firefox */
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--secondary) var(--primary);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
 /* Chrome, Edge, and Safari */
@@ -26,14 +37,14 @@ html {
 }
 
 *::-webkit-scrollbar-track {
-  background: var(--primary);
+  background: var(--scrollbar-track);
   border-radius: 5px;
 }
 
 *::-webkit-scrollbar-thumb {
-  background-color: var(--secondary);
+  background-color: var(--scrollbar-thumb);
   border-radius: 14px;
-  border: 3px solid var(--primary);
+  border: 3px solid var(--scrollbar-track);
 }
 
 /* other style */

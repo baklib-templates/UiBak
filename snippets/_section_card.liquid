@@ -1,0 +1,17 @@
+{% comment %}
+  Params: page (with path, link_text, settings.description, settings.svg_icon), subtitle (e.g. "3 篇文章"), description_class (optional)
+{% endcomment %}
+<a href="{{ page.path }}" class="flex flex-col items-start justify-between px-4 pt-6 pb-3 space-y-6 transition-all duration-300 bg-white rounded-xl shadow-md hover:-translate-y-1 hover:shadow-lg">
+  <div class="flex items-center justify-center p-2 w-12 h-12 text-primary bg-primary/10 rounded-lg md:w-16 md:h-16">
+    {% if page.settings.svg_icon != blank %}
+      {{ page.settings.svg_icon }}
+    {% else %}
+      {% render "section_default_icon" %}
+    {% endif %}
+  </div>
+  <div class="flex-1">
+    <span class="text-lg font-semibold text-gray-800 lg:text-xl">{{ page.link_text }}</span>
+    <span class="block mt-1 mb-2 text-sm text-gray-700">{{ subtitle }}</span>
+    <span class="block mb-3 text-sm {{ description_class }}">{{ page.settings.description }}</span>
+  </div>
+</a>
