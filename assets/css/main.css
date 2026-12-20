@@ -3885,3 +3885,45 @@ code.hljs{
     padding-right: 2rem;
   }
 }
+
+/* === UIBak x 24 Chuang Studio Overrides === */
+:root {
+  --scrollbar-track: transparent !important;
+  --scrollbar-thumb: rgba(148, 163, 184, 0.45) !important;
+}
+html {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+* {
+  scrollbar-width: thin !important;
+  scrollbar-color: rgba(148, 163, 184, 0.45) transparent !important;
+}
+*::-webkit-scrollbar {
+  width: 6px !important;
+  height: 6px !important;
+}
+*::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.45) !important;
+  border-radius: 9999px !important;
+  border: none !important;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(13, 148, 136, 0.65) !important;
+}
+.uibak-hero-grid {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(circle at 82% 18%, rgba(13, 148, 136, 0.10), transparent 36%),
+    radial-gradient(circle at 12% 88%, rgba(234, 88, 12, 0.06), transparent 34%),
+    linear-gradient(to right, rgba(226, 232, 240, 0.55) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 232, 240, 0.55) 1px, transparent 1px);
+  background-size: auto, auto, 36px 36px, 36px 36px;
+}
+[x-cloak] {
+  display: none !important;
+}

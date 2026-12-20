@@ -1,25 +1,21 @@
 <div id="feedback_form">
   {% form_tag 'feedback', page: page %}
+<div x-data="{ selected: '{{ page.last_feedback_emoji }}' }">
+<input type="hidden" name="feedback[useful_type]" :value="selected">
     <div class="space-y-5">
       <div class="text-center">{{ site.plugins.feedback.useful_label }}</div>
       <div
-        class="flex items-center justify-center space-x-5" x-data="{ selected: '{{ page.last_feedback_emoji }}' }" >
+        class="flex items-center justify-center space-x-5" >
         {% if site.plugins.feedback.message_enabled %}
           <div class="flex flex-wrap items-center justify-center space-x-5">
             {% for useful_type in site.plugins.feedback.useful_types %}
-              <label
+              <button type="button" :aria-pressed="selected === '{{ useful_type.emoji }}'"
                 class="flex items-center p-1 space-x-1 border rounded"
                 :class="{ 'bg-gray-200 dark:bg-gray-700': selected === '{{ useful_type.emoji }}' }"
                 @click="selected = '{{ useful_type.emoji }}'">
-                <input
-                  type="radio"
-                  name="feedback[useful_type]"
-                  value="{{ useful_type.emoji }}"
-                  x-model="selected"
-                  class="hidden">
                 <div>{{ useful_type.emoji }}</div>
                 <div>{{ useful_type.label }}</div>
-              </label>
+              </button>
             {% endfor %}
           </div>
         {% else %}
@@ -43,11 +39,12 @@
             <input
               type="submit"
               class="inline-flex items-center justify-center px-5 py-2 tracking-wide text-center border rounded-lg cursor-pointer text-slate-900 dark:text-white dark:bg-teal-600 hover:bg-teal-300 focus:outline-none disabled:pointer-events-none"
-              value="提 交" />
+              value="提 交" :disabled="selected === ''" />
           </div>
         </div>
       {% endif %}
 
     </div>
-  {% endform_tag %}
+  </div>
+{% endform_tag %}
 </div>

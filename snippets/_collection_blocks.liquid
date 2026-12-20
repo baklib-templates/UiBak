@@ -6,38 +6,42 @@
       <div class="flex flex-col flex-1 px-4 py-4 overflow-hidden lg:py-8 lg:px-6 xl:px-8 ">
         <div x-data="{ device: 'desktop' }">
           <div class="w-full mx-auto max-w-screen-2xl">
-            <div class="flex items-center justify-between mb-6">
+            <div class="mb-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200/90 bg-white px-5 py-4 shadow-sm">
               <div class="leading-tight">
-                <h1 class="text-2xl font-bold text-gray-800 md:text-2xl md:leading-tight">{{ page.link_text }}</h1>
-                <p class="text-gray-500">{{ page.settings.description }}</p>
+                <h1 class="text-2xl font-bold tracking-tight text-slate-900">{{ page.link_text }}</h1>
+                {% if page.settings.description != blank %}
+                  <p class="mt-1 text-sm text-slate-600">{{ page.settings.description }}</p>
+                {% endif %}
               </div>
-              <nav class="hidden overflow-hidden text-gray-700 bg-white border border-gray-200 rounded-lg md:flex">
+              <nav class="hidden overflow-hidden rounded-xl border border-slate-200 bg-slate-50 p-1 text-slate-600 md:flex">
                 <button
-                  class="hidden px-5 py-3 font-semibold md:block focus:bg-green-500 focus:text-white focus:outline-none"
-                  @click="$dispatch('resize', {device: 'mobile'}) ">
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                    xmlns="http://www.w3.org/2000/svg">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                      d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                  type="button"
+                  class="rounded-lg px-3 py-1.5 font-semibold transition focus:outline-none"
+                  :class="device === 'mobile' ? 'bg-teal-600 text-white shadow-sm' : 'hover:text-teal-700'"
+                  @click="device = 'mobile'; $dispatch('resize', {device: 'mobile'})"
+                >
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
                   </svg>
                 </button>
                 <button
-                  class="hidden px-5 py-3 font-semibold md:block focus:bg-green-500 focus:text-white focus:outline-none"
-                  @click="$dispatch('resize', {device: 'tablet'}) ">
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                    xmlns="http://www.w3.org/2000/svg">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                      d="M12 18h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                  type="button"
+                  class="rounded-lg px-3 py-1.5 font-semibold transition focus:outline-none"
+                  :class="device === 'tablet' ? 'bg-teal-600 text-white shadow-sm' : 'hover:text-teal-700'"
+                  @click="device = 'tablet'; $dispatch('resize', {device: 'tablet'})"
+                >
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 18h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
                   </svg>
                 </button>
                 <button
-                  class="hidden px-5 py-3 font-semibold lg:block focus:bg-green-500 focus:text-white focus:outline-none"
-                  @click="$dispatch('resize', {device: 'desktop'}) ">
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                    xmlns="http://www.w3.org/2000/svg">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                      d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
-                    </path>
+                  type="button"
+                  class="hidden rounded-lg px-3 py-1.5 font-semibold transition focus:outline-none lg:block"
+                  :class="device === 'desktop' ? 'bg-teal-600 text-white shadow-sm' : 'hover:text-teal-700'"
+                  @click="device = 'desktop'; $dispatch('resize', {device: 'desktop'})"
+                >
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
                   </svg>
                 </button>
               </nav>

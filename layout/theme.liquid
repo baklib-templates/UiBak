@@ -1,32 +1,68 @@
 <!DOCTYPE html>
-<html lang="{{ site.language }}">
+<html lang="{{ site.language | default: 'zh-CN' }}" class="scroll-smooth">
 
 <head>
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="author" content="Baklib">
+  <meta name="author" content="Baklib · UIBak × 24 创">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   {% meta_tags %}
   {{ 'editor.css' | asset_url | stylesheet_tag: data-turbo-track: 'reload' }}
   {{ 'javascripts/main.js' | asset_url | script_tag: defer: true, data-turbo-track: 'reload' }}
   <!-- Tailwind -->
   {{ 'css/main.css' | asset_url | stylesheet_tag: data-turbo-track: 'reload' }}
-  {%# TIPS：在低代码平台开发时，请打开下一行代码注释 %}
-  {% if true %} 
-    {{ 'javascripts/cdn.tailwindcss.js' | asset_url | script_tag: data-turbo-track: 'reload' }} 
+  {% if true %}
+    {{ 'javascripts/cdn.tailwindcss.js' | asset_url | script_tag: data-turbo-track: 'reload' }}
+    <script>
+      if (window.tailwind) {
+        tailwind.config = {
+          darkMode: 'class',
+          theme: {
+            extend: {
+              colors: {
+                primary: {
+                  DEFAULT: '#0d9488',
+                  50: '#f0fdfa',
+                  100: '#ccfbf1',
+                  200: '#99f6e4',
+                  300: '#5eead4',
+                  400: '#2dd4bf',
+                  500: '#14b8a6',
+                  600: '#0d9488',
+                  700: '#0f766e',
+                  800: '#115e59',
+                  900: '#134e4a'
+                },
+                secondary: {
+                  DEFAULT: '#ea580c',
+                  50: '#fff7ed',
+                  100: '#ffedd5',
+                  500: '#f97316',
+                  600: '#ea580c',
+                  700: '#c2410c'
+                }
+              }
+            }
+          }
+        };
+      }
+    </script>
     <script src="//unpkg.com/alpinejs" defer></script>
   {% endif %}
-  
+
   {{ site.settings.head_html }}
 </head>
 
-<body class="relative w-screen h-screen overflow-x-hidden">
-  <div x-data="{ open: false }" @keydown.window.escape="open = false">
+<body id="top" class="min-h-screen overflow-x-hidden bg-slate-50 text-slate-900 antialiased selection:bg-teal-100 selection:text-teal-900">
+  <div x-data="{ open: false }" @keydown.window.escape="open = false" class="min-h-screen">
 
     {% render "aside" %}
 
-    <div class="lg:pl-72">
+    <div class="flex min-h-screen flex-col lg:pl-72">
       {% render "header" %}
-      {{ content_for_layout }}
+      <div class="flex-1">
+        {{ content_for_layout }}
+      </div>
+      {% render "footer" %}
     </div>
   </div>
 

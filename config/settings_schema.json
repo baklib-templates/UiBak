@@ -2,13 +2,13 @@
   {
     "name": "theme_info",
     "theme_name": "uibak",
-    "theme_label": "UIBak.com",
-    "theme_description": "Baklib UI 组件库",
-    "theme_version": "1.0.0",
+    "theme_label": "UIBak × 24 创 · 官方模板展厅",
+    "theme_description": "Baklib v4.0 官方 24 套主题模板与 AI 建站组件公开样板间（与「24 创」项目合流）",
+    "theme_version": "2.1.0",
     "theme_scope": "cms",
     "theme_author": "Baklib",
-    "theme_documentation_url": "http://www.uibak.com",
-    "theme_support_url": "http://www.uibak.com/",
+    "theme_documentation_url": "https://www.baklib.com/",
+    "theme_support_url": "https://www.uibak.com/",
     "theme_thumb_url": "images/theme/thumb.png",
     "theme_preview_images": [
       "images/theme/index.png",
@@ -27,32 +27,32 @@
     ],
     "recommendations": {
       "color_schemas": {
-        "fashion": {
-          "name": "时尚",
+        "baklib_studio": {
+          "name": "Baklib 青墨（默认）",
           "colors": {
-            "--theme-color-primary": "#3D50E0",
-            "--theme-color-secondary": "#E91E63",
-            "--theme-color-accent": "#AAAAAA",
-            "--theme-color-info": "#2196F3",
-            "--theme-color-success": "#4CAF50",
-            "--theme-color-warning": "#FFC107"
+            "--theme-color-primary": "#0D9488",
+            "--theme-color-secondary": "#EA580C",
+            "--theme-color-accent": "#0F172A",
+            "--theme-color-info": "#0284C7",
+            "--theme-color-success": "#10B981",
+            "--theme-color-warning": "#F59E0B"
           }
         },
-        "old_school": {
-          "name": "复古",
+        "indigo_gallery": {
+          "name": "极简靛蓝",
           "colors": {
-            "--theme-color-primary": "#9C27B0",
-            "--theme-color-secondary": "#673AB7",
-            "--theme-color-accent": "#AAAAAA",
-            "--theme-color-info": "#418CC8",
-            "--theme-color-success": "#29B52F",
-            "--theme-color-warning": "#FFC107"
+            "--theme-color-primary": "#3D50E0",
+            "--theme-color-secondary": "#EA580C",
+            "--theme-color-accent": "#0F172A",
+            "--theme-color-info": "#2563EB",
+            "--theme-color-success": "#059669",
+            "--theme-color-warning": "#D97706"
           }
         }
       },
       "initial_pages": {
         "default": {
-          "name": "UiBak",
+          "name": "UIBak × 24 创",
           "default": true,
           "pages": [
             {
@@ -61,43 +61,28 @@
               "template": "support"
             },
             {
-              "name": "博客",
+              "name": "博客与拆解",
               "slug": "blog",
               "template": "blog"
             },
             {
-              "name": "Web components",
-              "slug": "web-components",
+              "name": "Components 页面组件",
+              "slug": "components",
               "template": "collection"
             },
             {
-              "name": "Page sections",
-              "slug": "page-sections",
+              "name": "Sections 页面片段",
+              "slug": "sections",
               "template": "collection"
             },
             {
-              "name": "Page elements",
-              "slug": "page-elements",
+              "name": "Page templates 整页模板",
+              "slug": "page-templates",
               "template": "collection"
             },
             {
-              "name": "Documentation page templates",
-              "slug": "documentation-page-templates",
-              "template": "collection"
-            },
-            {
-              "name": "Landing page templates",
-              "slug": "landing-page-templates",
-              "template": "collection"
-            },
-            {
-              "name": "Portal page templates",
-              "slug": "portal-page-templates",
-              "template": "collection"
-            },
-            {
-              "name": "Ecommerce page templates",
-              "slug": "ecommerce-page-templates",
+              "name": "Document templates 文档模板",
+              "slug": "documentation-templates",
               "template": "collection"
             }
           ]
@@ -106,33 +91,52 @@
     }
   },
   {
-    "name": "品牌相关",
+    "name": "品牌与 24 创定位",
     "settings": [
+      {
+        "id": "eyebrow",
+        "type": "text",
+        "label": "首页顶部徽章文案",
+        "default": "UIBak × 24 创 · Baklib v4.0 官方样板间"
+      },
       {
         "id": "slogan",
         "type": "text",
-        "label": "口号",
-        "info": "口号将显示在首页 Banner 中"
+        "label": "首页主标题（口号）",
+        "info": "显示在首页 Hero 主视觉区域",
+        "default": "用 24 套官方模板，跑通 24 个 AI 创业赛道"
       },
       {
         "id": "description",
         "type": "text",
-        "label": "站点描述",
-        "default": "👋 What Can We Help?"
+        "label": "站点定位描述",
+        "default": "汇聚 Baklib 官方 CMS、Wiki 与社区 24 套场景模板及 780+ 可复用 UI 组件。既能做给人看的专业网站，也原生输出给 AI 读的 Markdown、llms.txt 与只读 MCP。"
+      },
+      {
+        "id": "primary_cta_label",
+        "type": "text",
+        "label": "主 CTA 按钮文案",
+        "default": "前往 Baklib 一键建站"
+      },
+      {
+        "id": "primary_cta_url",
+        "type": "text",
+        "label": "主 CTA 跳转地址",
+        "default": "https://www.baklib.com/"
       },
       {
         "id": "hero_image_url",
         "type": "image_picker",
         "ratio": "19:6",
         "width": 900,
-        "label": "首页背景大图",
-        "info": "用于部分主题首页的背景横幅，建议1900*600px的深色图片"
+        "label": "首页背景图（可选）",
+        "info": "留空时默认呈现清透科技网格渐变底图；上传后作为轻透氛围底纹叠加"
       },
       {
         "id": "hot_tags",
         "label": "热搜关键词（请用英文逗号“,”分隔）",
         "type": "text",
-        "default": ""
+        "default": "官网,帮助中心,文档站,社区,Hero,Pricing"
       },
       {
         "id": "copyright_info",
@@ -143,14 +147,14 @@
     ]
   },
   {
-    "name": "页头页尾导航菜单",
+    "name": "页头页尾与侧边栏",
     "settings": [
       {
         "id": "post_ad",
         "type": "html",
-        "label": "文章侧边栏广告图",
-        "rows": 10,
-        "default": "<div class='px-6'> <div class='rounded-lg p-1 border-2 hover:border-teal-600'> <a href=''><img src=''/></a> </div> </div>"
+        "label": "文章侧边栏推荐卡片（可选）",
+        "rows": 8,
+        "default": ""
       },
       {
         "id": "head_html",
@@ -158,21 +162,21 @@
         "label": "Head Meta HTML代码",
         "info": "这部分内容会植入到站点的<head>标签内，请使用标准的 HTML 格式",
         "placeholder": "<meta name='author' content='Baklib' />",
-        "rows": 10
+        "rows": 8
       },
       {
         "id": "header_menu_html",
         "type": "html",
-        "label": "Header页头导航菜单",
-        "rows": 10,
-        "placeholder": "<a href='#'> title </a>"
+        "label": "Header页头下拉快捷菜单",
+        "rows": 6,
+        "placeholder": "<a href='https://www.baklib.com/'>Baklib 官网</a>"
       },
       {
         "id": "footer_menu_html",
         "type": "html",
-        "label": "Footer页尾导航菜单",
-        "rows": 10,
-        "placeholder": "<a href='#'> title </a>"
+        "label": "Footer页尾自定义链接（可选）",
+        "rows": 6,
+        "placeholder": "<a href='https://www.baklib.com/'>Baklib 官网</a>"
       }
     ]
   }

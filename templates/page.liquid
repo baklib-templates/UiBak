@@ -1,47 +1,53 @@
-<div class="px-4 md:px-8">
+<div class="mx-auto max-w-7xl px-4 md:px-8">
   {% render 'breadcrumb', breadcrumb: page.breadcrumb, page: page %}
 </div>
 
-<main class="p-4 md:p-8 bg-slate-100">
-  <div class="flex flex-col min-h-screen lg:flex-row">
-    <div class="flex flex-col flex-1 px-4 py-4 overflow-hidden lg:py-8 lg:px-6 xl:px-8 ">
-      <div x-data="{ device: 'desktop' }">
-        <div class="w-full mx-auto max-w-screen-2xl">
-          <div class="flex items-center justify-between mb-6">
-            <div class="leading-tight">
-              <h1 class="text-xl font-bold tracking-tight text-gray-700">{{ page.link_text }}</h1>
+<main class="px-4 pb-12 pt-2 md:px-8">
+  <div class="mx-auto max-w-7xl">
+    <div class="flex flex-col">
+      <div class="flex flex-1 flex-col overflow-hidden">
+        <div x-data="{ device: 'desktop' }">
+          <div class="w-full">
+            <div class="mb-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200/90 bg-white px-5 py-4 shadow-sm">
+              <div class="leading-tight">
+                <h1 class="text-xl font-bold tracking-tight text-slate-900">{{ page.link_text }}</h1>
+              </div>
+              <nav class="hidden overflow-hidden rounded-xl border border-slate-200 bg-slate-50 p-1 text-slate-600 md:flex">
+                <button
+                  type="button"
+                  class="rounded-lg px-3 py-1.5 font-semibold transition focus:outline-none"
+                  :class="device === 'mobile' ? 'bg-teal-600 text-white shadow-sm' : 'hover:text-teal-700'"
+                  @click="device = 'mobile'; $dispatch('resize', {device: 'mobile'})"
+                  title="手机端预览"
+                >
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  class="rounded-lg px-3 py-1.5 font-semibold transition focus:outline-none"
+                  :class="device === 'tablet' ? 'bg-teal-600 text-white shadow-sm' : 'hover:text-teal-700'"
+                  @click="device = 'tablet'; $dispatch('resize', {device: 'tablet'})"
+                  title="平板端预览"
+                >
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 18h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  class="hidden rounded-lg px-3 py-1.5 font-semibold transition focus:outline-none lg:block"
+                  :class="device === 'desktop' ? 'bg-teal-600 text-white shadow-sm' : 'hover:text-teal-700'"
+                  @click="device = 'desktop'; $dispatch('resize', {device: 'desktop'})"
+                  title="桌面端预览"
+                >
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                  </svg>
+                </button>
+              </nav>
             </div>
-            <nav class="hidden overflow-hidden text-gray-700 bg-white border border-gray-200 rounded-lg md:flex">
-              <button
-                class="hidden px-5 py-3 font-semibold md:block focus:bg-green-500 focus:text-white focus:outline-none"
-                @click="$dispatch('resize', {device: 'mobile'}) ">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                  xmlns="http://www.w3.org/2000/svg">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
-                </svg>
-              </button>
-              <button
-                class="hidden px-5 py-3 font-semibold md:block focus:bg-green-500 focus:text-white focus:outline-none"
-                @click="$dispatch('resize', {device: 'tablet'}) ">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                  xmlns="http://www.w3.org/2000/svg">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M12 18h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
-                </svg>
-              </button>
-              <button
-                class="hidden px-5 py-3 font-semibold lg:block focus:bg-green-500 focus:text-white focus:outline-none"
-                @click="$dispatch('resize', {device: 'desktop'}) ">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                  xmlns="http://www.w3.org/2000/svg">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
-                  </path>
-                </svg>
-              </button>
-            </nav>
-          </div>
 
           {% render "page_preview", page: page %}
 
@@ -54,17 +60,17 @@
                 x-transition:enter-end="transform opacity-100" x-transition:leave="transition ease-out duration-500"
                 x-transition:leave-start="transform translate-x-0 opacity-100"
                 x-transition:leave-end="transform translate-x-full opacity-0" @click="remove(notice.id)"
-                class="flex items-center justify-center h-12 px-3 mb-12 mr-6 text-sm font-semibold text-white uppercase rounded shadow-lg cursor-pointer md:mb-4 lg:px-4"
+                class="flex items-center justify-center h-11 px-4 mb-12 mr-6 text-sm font-semibold text-white rounded-xl shadow-lg cursor-pointer md:mb-6"
                 :class="{
-                'bg-green-500': notice.type === 'success',
-                'bg-blue-600': notice.type === 'info',
+                'bg-teal-600': notice.type === 'success',
+                'bg-sky-600': notice.type === 'info',
                 'bg-orange-500': notice.type === 'warning',
-                'bg-red-500': notice.type === 'error',
+                'bg-rose-600': notice.type === 'error',
               }" style="pointer-events:all" x-text="notice.text">
               </div>
             </template>
           </div>
-
+          </div>
         </div>
       </div>
     </div>

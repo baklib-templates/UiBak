@@ -1,0 +1,171 @@
+{% comment %}
+  UIBak ×「24 创」官方 24 套模板交互矩阵（数据源：24chuang/01-总纲与口径/02-事实底稿与模板清单.md）
+  支持按架构 scope（全部 / CMS 17 / Wiki 4 / Community 3）与关键词即时筛选
+{% endcomment %}
+{% assign cta_base = site.settings.primary_cta_url | default: "https://www.baklib.com/" %}
+
+<section
+  id="templates-24"
+  class="scroll-mt-20"
+  x-data="{
+    scope: 'all',
+    q: '',
+    templates: [
+      { key: 'www', name: '企业官网 WWW', scope: 'cms', id: 'do2sdz', track: '品牌门户', desc: '企业品牌官网、CMS 门户、营销落地页与独立店铺模板。' },
+      { key: 'help', name: '帮助中心 Help', scope: 'wiki', id: 'eoesl8', track: '客户自助服务', desc: '从搜索、主题和产品出发，帮助客户快速找到答案、降低工单量。' },
+      { key: 'docs', name: '产品文档 Docs', scope: 'wiki', id: 'do2s2z', track: 'SaaS 文档体验', desc: '结构清晰、检索迅捷的技术与产品文档站，原生支持多端可读输出。' },
+      { key: 'developers', name: '开发者门户 Developers', scope: 'wiki', id: 'zodsze', track: '开发者生态', desc: '面向研发团队与生态伙伴的 API 参考、SDK 手册与技术指南站。' },
+      { key: 'api', name: 'API 文档 API', scope: 'cms', id: '74x1s6', track: '开放接口', desc: '单页 OpenAPI 规范渲染主题，粘贴或链接 YAML/JSON 即可发布。' },
+      { key: 'chat', name: 'AI 知识问答 Chat', scope: 'wiki', id: 'w3dsmm', track: '智能客服入口', desc: '面向企业私有文档库的对话式知识检索与结构化摘要门户。' },
+      { key: 'community', name: '客户社区 Community', scope: 'community', id: '2vksdm', track: '用户运营增长', desc: '对标 Discourse/Reddit/SO 布局，支持发帖、多级回复、标签与搜索。' },
+      { key: 'feedback', name: '反馈与路线图 Feedback', scope: 'community', id: 'qv0sok', track: '产品共创', desc: '集中收集客户建议与问题、投票排序与公开产品路线图。' },
+      { key: 'intranet', name: '内部门户 Intranet', scope: 'community', id: '4x1s96', track: '组织协同', desc: '公司动态、员工手册、最佳实践与企业文化内部知识共享平台。' },
+      { key: 'blog', name: '博客资讯 Blog', scope: 'cms', id: '7eoes8', track: '内容获客 SEO', desc: '轻量 CMS 内容站点，承载博客、行业洞察、新闻动态与公告。' },
+      { key: 'release-notes', name: '更新日志 Release Notes', scope: 'cms', id: 'j14xsm', track: '产品发布', desc: '清晰沉淀版本迭代、功能公告、日志与常见问题。' },
+      { key: 'resources', name: '数字资源门户 Resources', scope: 'cms', id: 'p3z5sk', track: '资产分发 DAM', desc: '多级分类导航、标签多条件筛选、权限受控的白皮书与素材下载站。' },
+      { key: 'products', name: 'B2B 产品库 Products', scope: 'cms', id: 'jv92s9', track: '工业与制造业', desc: '以单品为锚点的在线产品字典：型号、参数分组、主图与选型详情。' },
+      { key: 'directify', name: '导航目录 Directify', scope: 'cms', id: '7k1ms8', track: '垂直目录站', desc: '快速构建行业工具目录站、数据集、名词词典与垂直精选索引。' },
+      { key: 'shop-support', name: '电商支持 Shop Support', scope: 'cms', id: 'jyldsm', track: '出海与消费品', desc: '电商产品使用知识库，聚合视频教程、说明书下载与 FAQ。' },
+      { key: 'partners', name: '生态与伙伴 Partners', scope: 'cms', id: 'j9glsd', track: '渠道生态', desc: '承载技术集成（Integrations）与渠道代理商展示及线索分发。' },
+      { key: 'events', name: '活动与峰会 Events', scope: 'cms', id: 'j51msg', track: '市场活动', desc: '面向企业沙龙、峰会、直播日程与会后资料沉淀的专题站。' },
+      { key: 'jobs', name: '招聘门户 Jobs', scope: 'cms', id: 'pmw6s5', track: '雇主品牌', desc: '结构化职位字段、一键发布、在线申请与简历收集门户。' },
+      { key: 'legal', name: '法律合规 Legal', scope: 'cms', id: '765rsl', track: '合规治理', desc: '服务条款、隐私政策、Cookie 与数据处理附录等长文版本文库。' },
+      { key: 'trust-center', name: '安全中心 Trust Center', scope: 'cms', id: 'qv0sgk', track: 'B2B 信任背书', desc: '合规证据下载、系统状态订阅、安全公告与事件通告门户。' },
+      { key: 'videos', name: '视频课程 Videos', scope: 'cms', id: 'zodsne', track: '培训与获客', desc: '带侧边栏目录、课时详情与访谈网格的 SaaS 学习与视频展厅。' },
+      { key: 'podcasts', name: '播客电台 Podcasts', scope: 'cms', id: 'plorsd', track: '音频 IP', desc: '企业播客、行业对话音频集合与配套逐字稿沉淀站点。' },
+      { key: 'slides', name: '全屏演示 Slides', scope: 'cms', id: '7gvxsr', track: '方案汇报 PPT', desc: '基于网页的全屏 HTML 演示文稿主题，支持流畅翻页与键盘导航。' },
+      { key: 'blank', name: '空白起步 Blank', scope: 'cms', id: 'p8x9s9', track: 'AI 定制开发', desc: '最小化纯净底座，配合 AI Agent 与 Baklib CLI 自由定制任意站点。' }
+    ],
+    get filtered() {
+      const kw = this.q.trim().toLowerCase();
+      return this.templates.filter(t => {
+        const matchScope = this.scope === 'all' || t.scope === this.scope;
+        const matchKw = !kw || (t.name + ' ' + t.key + ' ' + t.track + ' ' + t.desc + ' ' + t.id).toLowerCase().includes(kw);
+        return matchScope && matchKw;
+      });
+    },
+    scopeLabel(s) {
+      return s === 'wiki' ? 'Wiki 知识库' : (s === 'community' ? 'Community 社区' : 'CMS 站点');
+    },
+    scopeBadge(s) {
+      if (s === 'wiki') return 'bg-sky-50 text-sky-700 border-sky-200';
+      if (s === 'community') return 'bg-orange-50 text-orange-700 border-orange-200';
+      return 'bg-teal-50 text-teal-700 border-teal-200';
+    }
+  }"
+>
+  <!-- Section Header & Filters -->
+  <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+    <div>
+      <div class="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-700">
+        <span class="h-1.5 w-1.5 rounded-full bg-teal-600"></span>
+        「24 创」官方模板全集 · 2026 核对版
+      </div>
+      <h2 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">
+        24 套官方场景模板矩阵
+      </h2>
+      <p class="mt-1.5 text-sm text-slate-600">
+        每一套模板都对应一个真实的企业数字化场景与 AI 创业切口，选好即可在 Baklib 工作台用对话定制。
+      </p>
+    </div>
+
+    <div class="relative w-full md:w-64">
+      <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+      </svg>
+      <input
+        type="search"
+        x-model="q"
+        placeholder="筛选模板名 / 赛道 / ID…"
+        class="w-full rounded-xl border border-slate-200 bg-white py-2 pl-9 pr-3 text-sm text-slate-800 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20"
+      >
+    </div>
+  </div>
+
+  <!-- Scope Filter Tabs -->
+  <div class="mt-5 flex flex-wrap items-center gap-2">
+    <button
+      type="button"
+      @click="scope = 'all'"
+      :class="scope === 'all' ? 'bg-slate-900 text-white border-slate-900 shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:border-teal-300 hover:text-teal-700'"
+      class="inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition"
+    >
+      全部模板
+      <span class="rounded-full bg-white/20 px-1.5 py-0.5 text-[11px]" :class="scope === 'all' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'">24</span>
+    </button>
+    <button
+      type="button"
+      @click="scope = 'cms'"
+      :class="scope === 'cms' ? 'bg-teal-600 text-white border-teal-600 shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:border-teal-300 hover:text-teal-700'"
+      class="inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition"
+    >
+      CMS 站点
+      <span class="rounded-full px-1.5 py-0.5 text-[11px]" :class="scope === 'cms' ? 'bg-white/20 text-white' : 'bg-teal-50 text-teal-700'">17</span>
+    </button>
+    <button
+      type="button"
+      @click="scope = 'wiki'"
+      :class="scope === 'wiki' ? 'bg-sky-600 text-white border-sky-600 shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:border-sky-300 hover:text-sky-700'"
+      class="inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition"
+    >
+      Wiki 知识库
+      <span class="rounded-full px-1.5 py-0.5 text-[11px]" :class="scope === 'wiki' ? 'bg-white/20 text-white' : 'bg-sky-50 text-sky-700'">4</span>
+    </button>
+    <button
+      type="button"
+      @click="scope = 'community'"
+      :class="scope === 'community' ? 'bg-orange-600 text-white border-orange-600 shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:border-orange-300 hover:text-orange-700'"
+      class="inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition"
+    >
+      Community 社区
+      <span class="rounded-full px-1.5 py-0.5 text-[11px]" :class="scope === 'community' ? 'bg-white/20 text-white' : 'bg-orange-50 text-orange-700'">3</span>
+    </button>
+  </div>
+
+  <!-- 24 Template Cards Grid -->
+  <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+    <template x-for="tpl in filtered" :key="tpl.key">
+      <div class="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-md">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <span
+              class="inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-semibold"
+              :class="scopeBadge(tpl.scope)"
+              x-text="scopeLabel(tpl.scope)"
+            ></span>
+            <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] text-slate-500" x-text="tpl.id"></code>
+          </div>
+          <h3 class="mt-3 text-base font-bold text-slate-900 transition-colors group-hover:text-teal-700" x-text="tpl.name"></h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-slate-600" x-text="tpl.desc"></p>
+        </div>
+
+        <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
+          <span class="inline-flex items-center gap-1 text-xs font-medium text-slate-500">
+            <span class="h-1 w-1 rounded-full bg-orange-500"></span>
+            <span x-text="tpl.track"></span>
+          </span>
+          <a
+            :href="'{{ cta_base }}?utm_source=uibak&utm_medium=template_24&utm_campaign=' + tpl.key"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center gap-1 text-xs font-semibold text-teal-700 transition hover:text-teal-800"
+          >
+            选用此模板
+            <svg class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </template>
+  </div>
+
+  <!-- Empty State -->
+  <div
+    x-show="filtered.length === 0"
+    x-cloak
+    class="mt-6 rounded-2xl border border-dashed border-slate-300 bg-white py-12 text-center text-sm text-slate-500"
+  >
+    未找到匹配的模板，试试搜索 <button type="button" @click="q = ''; scope = 'all'" class="font-semibold text-teal-700 underline">清空筛选查看全部 24 套</button>
+  </div>
+</section>

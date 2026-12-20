@@ -1,47 +1,61 @@
 {% assign pages = page.children_in_list %}
-{% assign default_thumb = 'images/page-thumb.jpeg' |  asset_url %}
+{% assign default_thumb = 'images/page-thumb.jpeg' | asset_url %}
 
-<main class="p-4 md:p-8 bg-slate-100">
-  <div class="mx-auto max-w-screen-3xl">
-    <h1 class="text-2xl font-bold text-gray-800 md:text-2xl md:leading-tight">{{ page.link_text }}</h1>
-    <p class="text-gray-500">{{ page.settings.description }}</p>
+<main class="px-4 pb-12 pt-2 md:px-8">
+  <div class="mx-auto max-w-7xl">
+    <div class="rounded-2xl border border-slate-200/90 bg-white px-6 py-6 shadow-sm">
+      <h1 class="text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">{{ page.link_text }}</h1>
+      {% if page.settings.description != blank %}
+        <p class="mt-1.5 text-sm text-slate-600">{{ page.settings.description }}</p>
+      {% endif %}
+    </div>
+
     {% paginate_tag pages, per: 24 %}
-      <div class="grid grid-cols-1 gap-8 pt-8 md:grid-cols-2 xl:grid-cols-4 lg:gap-12">
-        {% for page in pages %}
-          <div class="bg-white rounded-lg shadow-md">
-            <a href="{{ page.path }}" class="group focus:outline-none">
-              <div class="relative">
-                <div class="absolute inset-0 flex items-center justify-center transition-opacity duration-300 bg-primary bg-opacity-25 opacity-0 group-hover:opacity-100 ">
-                  <span class="px-3 py-2 text-sm font-semibold tracking-wider uppercase duration-300 scale-50 bg-primary text-white rounded-lg shadow-lg group-hover:scale-100 ">查看代码</span>
+      <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
+        {% for item_page in pages %}
+          <div class="group overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-md">
+            <a href="{{ item_page.path }}" class="block focus:outline-none">
+              <div class="relative aspect-[16/10] overflow-hidden bg-slate-100">
+                <div class="absolute inset-0 z-10 flex items-center justify-center bg-slate-900/0 transition-all duration-200 group-hover:bg-slate-900/45">
+                  <span class="scale-90 rounded-lg bg-teal-600 px-3.5 py-2 text-xs font-semibold text-white opacity-0 shadow-lg transition-all duration-200 group-hover:scale-100 group-hover:opacity-100">
+                    预览与复制源码
+                  </span>
                 </div>
-                <picture>
-                  <img
-                    src="{{ page.settings.thumb_image_url |  default: default_thumb }}"
-                    alt="{{ page.link_text }}" title="{{ page.settings.title }}"
-                    class="block object-cover object-top w-full overflow-hidden bg-gray-100 rounded-lg shadow-lg lazy group-focus:border-blue-600">
-                </picture>
+                <img
+                  src="{{ item_page.settings.thumb_image_url | default: default_thumb }}"
+                  alt="{{ item_page.link_text | escape }}"
+                  title="{{ item_page.settings.title | escape }}"
+                  class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                >
               </div>
             </a>
-            <div class="flex justify-between px-4 my-4">
-              <div class="flex items-center space-x-1">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+            <div class="flex items-center justify-between gap-2 px-4 py-3.5">
+              <a href="{{ item_page.path }}" class="flex min-w-0 items-center gap-2 text-sm font-semibold text-slate-800 transition hover:text-teal-700">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" class="h-4 w-4 shrink-0 text-slate-400">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
                 </svg>
-                <span class="tracking-wider text-left text-gray-700 line-clamp-1">{{ page.settings.title }}</span>
-              </div>
-              {% for code_page in page.children_in_list %}
-                <a href="{{ code_page.path }}" target="_blank" type="button" class="inline-flex items-center hover:scale-105" title="在新标签页打开代码查看详情">
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 w-6 h-6 text-secondary hover:text-primary">
+                <span class="truncate">{{ item_page.settings.title | default: item_page.link_text }}</span>
+              </a>
+              {% for code_page in item_page.children_in_list | limit: 1 %}
+                <a
+                  href="{{ code_page.path }}"
+                  target="_blank"
+                  rel="noopener"
+                  class="inline-flex shrink-0 items-center rounded-md p-1 text-slate-400 transition hover:bg-teal-50 hover:text-teal-700"
+                  title="在新标签页打开原始页面"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" class="h-4 w-4">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
                   </svg>
                 </a>
-            {% endfor %}
+              {% endfor %}
             </div>
           </div>
         {% endfor %}
       </div>
-      <!-- Pagination -->
-      {% render 'paginate', paginate: paginate %}
+      <div class="mt-8">
+        {% render 'paginate', paginate: paginate %}
+      </div>
     {% endpaginate_tag %}
   </div>
 </main>

@@ -1,49 +1,207 @@
 {% assign pages = page.children_in_list %}
-{% assign default_image = "images/hero.png" | asset_url %}
+{% assign cta_url = site.settings.primary_cta_url | default: "https://www.baklib.com/" %}
+{% assign cta_label = site.settings.primary_cta_label | default: "前往 Baklib 一键建站" %}
+{% assign eyebrow_text = site.settings.eyebrow | default: "UIBak × 24 创 · Baklib v4.0 官方样板间" %}
+{% assign hero_title = site.settings.slogan | default: "用 24 套官方模板，跑通 24 个 AI 创业赛道" %}
+{% assign hero_desc = site.settings.description | default: "汇聚 Baklib 官方 CMS、Wiki 与社区 24 套场景模板及 780+ 可复用 UI 组件。既能做给人看的专业网站，也原生输出给 AI 读的 Markdown、llms.txt 与只读 MCP。" %}
 
-<main class="p-4 md:p-8 bg-slate-100">
-  <div class="relative mx-auto max-w-7xl overflow-hidden rounded-xl shadow-lg sm:h-32 md:h-48 lg:h-72">
-    <div class="relative h-full overflow-hidden rounded-xl">
-      <img src="{{ site.settings.hero_image_url | default: default_image }}" alt="image cover" class="object-cover w-full h-full">
-      <div class="absolute inset-0 bg-gradient-to-t from-gray-900/70 to-transparent"></div>
-    </div>
-    <div class="absolute inset-0 z-20 flex flex-col items-start justify-end px-4 pb-6 lg:px-8 lg:pb-8">
-      <div class="rounded-lg bg-white/10 px-4 py-3 backdrop-blur-md lg:px-5 lg:py-4">
-        <h1 class="text-3xl font-semibold text-white drop-shadow lg:text-5xl">{{ site.name }}</h1>
-        <h2 class="mt-1 block text-lg font-normal text-gray-100 transition-colors duration-300 lg:text-2xl">{{ site.settings.slogan }}</h2>
-        <span class="block text-sm font-normal text-gray-200 transition-colors duration-300">{{ site.settings.description }}</span>
+<main class="px-4 py-6 md:px-8 md:py-8">
+  <div class="mx-auto max-w-7xl space-y-10 md:space-y-14">
+
+    <!-- Studio Hero Section -->
+    <section class="uibak-hero-grid relative overflow-hidden rounded-3xl border border-slate-200/90 px-6 py-10 shadow-sm md:px-12 md:py-14">
+      {% if site.settings.hero_image_url != blank %}
+        <img
+          src="{{ site.settings.hero_image_url }}"
+          alt="{{ site.name | escape }}"
+          class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-10"
+        >
+      {% endif %}
+
+      <div class="relative z-10 max-w-3xl">
+        <div class="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-white/90 px-3.5 py-1 text-xs font-semibold text-teal-700 shadow-sm backdrop-blur">
+          <span class="h-2 w-2 rounded-full bg-orange-500"></span>
+          {{ eyebrow_text }}
+        </div>
+
+        <h1 class="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-slate-900 md:text-5xl">
+          {{ hero_title }}
+        </h1>
+
+        <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 md:text-lg">
+          {{ hero_desc }}
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a
+            href="#templates-24"
+            class="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-700"
+          >
+            浏览 24 套官方模板
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
+            </svg>
+          </a>
+          <a
+            href="{{ cta_url }}?utm_source=uibak&utm_medium=hero"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-teal-400 hover:text-teal-700"
+          >
+            {{ cta_label }}
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            </svg>
+          </a>
+          <a
+            href="#component-library"
+            class="inline-flex items-center gap-1 rounded-xl px-4 py-3 text-sm font-semibold text-slate-600 transition hover:text-teal-700"
+          >
+            在线 UI 组件库 →
+          </a>
+        </div>
       </div>
-    </div>
-  </div>
 
-  <article class="mx-auto max-w-7xl flex-1 mt-4 md:mt-8">
-    <div class="card rounded-xl px-4 pt-6 pb-8 lg:pb-10 lg:pt-8 lg:px-6">
-      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-        {% for page in pages %}
-          {% assign sub_pages = page.children_in_list %}
+      <!-- Compact Metrics Strip -->
+      <div class="relative z-10 mt-10 grid grid-cols-2 gap-4 border-t border-slate-200/80 pt-6 md:grid-cols-4">
+        <div>
+          <div class="text-2xl font-extrabold tracking-tight text-slate-900">24</div>
+          <div class="mt-0.5 text-xs font-medium text-slate-500">官方场景模板（17 CMS / 4 Wiki / 3 社区）</div>
+        </div>
+        <div>
+          <div class="text-2xl font-extrabold tracking-tight text-slate-900">780+</div>
+          <div class="mt-0.5 text-xs font-medium text-slate-500">在线可预览、可复制 UI 组件与页面</div>
+        </div>
+        <div>
+          <div class="text-2xl font-extrabold tracking-tight text-teal-700">AI 原生</div>
+          <div class="mt-0.5 text-xs font-medium text-slate-500">同时输出网页、.md、llms.txt 与 MCP</div>
+        </div>
+        <div>
+          <div class="text-2xl font-extrabold tracking-tight text-orange-600">对话建站</div>
+          <div class="mt-0.5 text-xs font-medium text-slate-500">get-started 左边聊需求、右边实时预览</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 24 Official Templates Interactive Matrix -->
+    {% render "templates_24" %}
+
+    <!-- Existing Online UI Components & Templates Directory -->
+    {% assign pages_count = pages | size %}
+    {% if pages_count > 0 %}
+      <section id="component-library" class="scroll-mt-20">
+        <div class="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
           <div>
-            <h3 class="mb-4 text-base font-semibold text-gray-800">{{ page.link_text }}</h3>
-            <ul class="space-y-3 text-sm font-semibold text-primary">
-              {% for sub_page in sub_pages %}
-                <li>
-                  <a href="{{ sub_page.path }}" class="transition-colors duration-200 hover:underline hover:text-primary/80">{{ sub_page.link_text }}</a>
-                </li>
-              {% endfor %}
-            </ul>
+            <div class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-700">
+              在线可复制源码库
+            </div>
+            <h2 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">
+              UI 组件与页面片段库
+            </h2>
+            <p class="mt-1.5 text-sm text-slate-600">
+              基于 Tailwind CSS，打开即可多端响应式预览与一键复制 HTML，配合 Baklib 空白模板或 AI 代理快速拼装页面。
+            </p>
           </div>
-        {% endfor %}
-      </div>
-    </div>
-  </article>
+        </div>
 
-  {% render "footer" %}
+        <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+          {% for cat_page in pages %}
+            {% assign sub_pages = cat_page.children_in_list %}
+            {% assign sub_count = sub_pages | size %}
+            <div class="flex flex-col rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm transition hover:border-teal-300 hover:shadow-md">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <a href="{{ cat_page.path }}" class="text-lg font-bold text-slate-900 transition hover:text-teal-700">
+                    {{ cat_page.link_text }}
+                  </a>
+                  <p class="mt-1 text-xs text-slate-500">
+                    共 {{ sub_count }} 个子分类
+                  </p>
+                </div>
+                <a
+                  href="{{ cat_page.path }}"
+                  class="inline-flex shrink-0 items-center rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-teal-300 hover:bg-teal-50 hover:text-teal-700"
+                >
+                  全部 →
+                </a>
+              </div>
+
+              {% if sub_count > 0 %}
+                <div class="mt-4 flex flex-wrap gap-2 border-t border-slate-100 pt-4">
+                  {% for sub_page in sub_pages | limit: 16 %}
+                    <a
+                      href="{{ sub_page.path }}"
+                      class="rounded-lg border border-slate-200/80 bg-slate-50/70 px-2.5 py-1 text-xs font-medium text-slate-700 transition hover:border-teal-300 hover:bg-teal-50 hover:text-teal-700"
+                    >
+                      {{ sub_page.link_text }}
+                    </a>
+                  {% endfor %}
+                  {% if sub_count > 16 %}
+                    <a
+                      href="{{ cat_page.path }}"
+                      class="rounded-lg px-2.5 py-1 text-xs font-semibold text-teal-700 hover:underline"
+                    >
+                      + 查看其余 {{ sub_count | minus: 16 }} 个
+                    </a>
+                  {% endif %}
+                </div>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+
+    <!-- 3-Step Launch Band -->
+    <section class="rounded-3xl border border-slate-200 bg-slate-900 px-6 py-10 text-white shadow-sm md:px-10 md:py-12">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+        <div class="max-w-xl">
+          <div class="text-xs font-semibold uppercase tracking-wider text-teal-300">24 创方法论 · 从想法到上线</div>
+          <h2 class="mt-2 text-2xl font-bold tracking-tight md:text-3xl">三步搭建你的人机双可读站点</h2>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            不再从零写样式与后端权限。选定一套官方模板，通过会话式工作台或 CLI 导入业务知识，同时服务人类客户与 AI 代理。
+          </p>
+        </div>
+        <a
+          href="{{ cta_url }}?utm_source=uibak&utm_medium=banner_cta"
+          target="_blank"
+          rel="noopener"
+          class="inline-flex w-fit shrink-0 items-center gap-2 rounded-xl bg-teal-500 px-6 py-3.5 text-sm font-bold text-slate-950 transition hover:bg-teal-400"
+        >
+          免费开始体验 Baklib
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div class="rounded-2xl border border-slate-800 bg-slate-800/60 p-5">
+          <div class="font-mono text-xs font-bold text-teal-400">STEP 01</div>
+          <h3 class="mt-2 text-base font-semibold text-white">选对官方场景模板</h3>
+          <p class="mt-1.5 text-sm text-slate-300">在 24 套模板中选中最匹配业务的起点（官网 / 帮助中心 / 文档站 / 产品库 / 社区等）。</p>
+        </div>
+        <div class="rounded-2xl border border-slate-800 bg-slate-800/60 p-5">
+          <div class="font-mono text-xs font-bold text-teal-400">STEP 02</div>
+          <h3 class="mt-2 text-base font-semibold text-white">对话装填与数据源导入</h3>
+          <p class="mt-1.5 text-sm text-slate-300">在 get-started 工作台边聊边看实时预览，批量导入网址、Word、PDF、Excel 与图片资产。</p>
+        </div>
+        <div class="rounded-2xl border border-slate-800 bg-slate-800/60 p-5">
+          <div class="font-mono text-xs font-bold text-orange-400">STEP 03</div>
+          <h3 class="mt-2 text-base font-semibold text-white">网页与 AI 多端同步交付</h3>
+          <p class="mt-1.5 text-sm text-slate-300">发布即可通过独立域名访问，并可按需输出 Markdown、JSON、llms.txt 与只读 MCP 给 AI 代理消费。</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
 </main>
 
 {% schema %}
   {
-    "name": "首页",
-    "description": "首页的默认风格",
+    "name": "首页（UIBak × 24 创）",
+    "description": "展示 24 套官方场景模板矩阵、在线 UI 组件库与一键建站入口",
     "thumb_url": "images/theme/index2.png",
-    "sub_page_templates": ["collection","blog","support"]
+    "sub_page_templates": ["collection", "blog", "support"]
   }
 {% endschema %}

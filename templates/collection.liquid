@@ -1,21 +1,30 @@
 {% assign pages = page.children_in_list | order_by: '-created_at' %}
 
-<div class="px-4 md:px-8">
+<div class="mx-auto max-w-7xl px-4 md:px-8">
   {% render 'breadcrumb', breadcrumb: page.breadcrumb, page: page %}
 </div>
 
-<main class="p-4 md:p-12 bg-slate-100 min-h-screen">
-  <div class="max-w-screen-xl mx-auto space-y-6">
+<main class="px-4 pb-12 pt-2 md:px-8">
+  <div class="mx-auto max-w-7xl space-y-6">
+    <div class="rounded-2xl border border-slate-200/90 bg-white px-6 py-6 shadow-sm">
+      <div class="inline-flex items-center gap-1.5 rounded-full border border-teal-200 bg-teal-50 px-2.5 py-0.5 text-[11px] font-semibold text-teal-700">
+        在线组件集合
+      </div>
+      <h1 class="mt-2.5 text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">{{ page.link_text }}</h1>
+      {% if page.settings.description != blank %}
+        <p class="mt-1.5 text-sm text-slate-600">{{ page.settings.description }}</p>
+      {% endif %}
+    </div>
+
     {% paginate_tag pages, per: 24 %}
-      <div class="grid flex-1 gap-6 grid-cols-1 md:grid-cols-2 xl:grid-cols-4">
+      <div class="grid flex-1 grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
         {% for section_page in pages %}
           {% assign sub_page_count = section_page.pages_in_list | size %}
           {% assign subtitle = sub_page_count | append: " 个组件" %}
-          {% render "section_card", page: section_page, subtitle: subtitle, description_class: "text-gray-500" %}
+          {% render "section_card", page: section_page, subtitle: subtitle, description_class: "text-slate-500" %}
         {% endfor %}
       </div>
-      <!-- Pagination -->
-      <div>
+      <div class="pt-4">
         {% render 'paginate', paginate: paginate %}
       </div>
     {% endpaginate_tag %}
@@ -29,6 +38,11 @@
     "thumb_url": "images/theme/collection.png",
     "sub_page_templates": ["collection_section"],
     "settings": [
+      {
+        "id": "description",
+        "type": "textarea",
+        "label": "分类介绍"
+      }
     ]
   }
-{% endschema%}
+{% endschema %}
