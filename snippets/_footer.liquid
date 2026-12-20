@@ -55,7 +55,13 @@
 
     <div class="mt-8 flex flex-col items-start justify-between gap-2 border-t border-slate-100 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center">
       <p>&copy; 2026 UIBak · Baklib 生态 · 版权所有</p>
-      <p>{{ site.settings.copyright_info | default: "蜀ICP备15035023号" }}</p>
+      {% assign footer_has_icp = false %}
+      {% if site.settings.footer_menu_html contains 'ICP' %}
+        {% assign footer_has_icp = true %}
+      {% endif %}
+      {% unless footer_has_icp %}
+        <p>{{ site.settings.copyright_info | default: "蜀ICP备15035023号" }}</p>
+      {% endunless %}
     </div>
   </div>
 </footer>
